@@ -2,6 +2,7 @@ Skill - Knowledge Claude applies automatically whenever it's relevant.
 
 A skill is a folder with a SKILL.md inside it: a name, a description that triggers it, and the procedure itself.
 Only the descriptions load into context until a skill is needed, so there's little cost to packaging every procedure you repeat.
+PR review checklist doesn't need to be in context when you're debugging — it loads when you actually ask for a review.
 
 For example When you ask Claude to review this PR, it matches your request against available skill descriptions and finds this one. Claude reads your request, 
 compares it to all available skill descriptions, and activates the ones that match.
@@ -28,3 +29,22 @@ Runs the test suite.
 Reads the diff.
 Checks that no test was weakened just to make things pass.
 Reports pass or fail, with the evidence attached.
+
+Skills can be personal and project level.
+Personal skills go in ~/.claude/skills and follow you across all projects.
+Project skills go in .claude/skills inside a repository and are shared with anyone who clones it.
+On Windows, personal skills live in C:/Users/<your-user>/.claude/skills.
+
+When to Use Skills
+
+Skills work best for specialized knowledge that applies to specific tasks:
+
+
+Code review standards your team follows
+- Commit message formats you prefer
+- Brand guidelines for your organization
+- Documentation templates for specific types of docs
+- Debugging checklists for particular frameworks
+
+The rule of thumb is simple: if you find yourself explaining the same thing to Claude repeatedly, that's a skill waiting to be written.
+
