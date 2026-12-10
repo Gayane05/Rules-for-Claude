@@ -1,6 +1,6 @@
-Skill - Knowledge Claude applies automatically whenever it's relevant.
+# Skill - Knowledge Claude applies automatically whenever it's relevant.
 
-A skill is a folder with a SKILL.md inside it: a name, a description that triggers it, and the procedure itself.
+_A skill is a folder with a SKILL.md inside it: a name, a description that triggers it, and the procedure itself._
 Only the descriptions load into context until a skill is needed, so there's little cost to packaging every procedure you repeat.
 PR review checklist doesn't need to be in context when you're debugging — it loads when you actually ask for a review.
 
@@ -12,7 +12,7 @@ Skills work best for specialized knowledge that applies to specific tasks.
 
 Drop a reference.md next to SKILL.md for detailed material, then link to it from SKILL.md. Claude reads it only when it needs that depth. Your main file stays short.
 
-Three places to put instructions and when which one to use.
+## Three places to put instructions and when which one to use.
 
 1. Conventions that apply all the time, things like naming rules or where files go, belong in your CLAUDE.md file. 
 2. Procedures and reference material tied to a particular kind of task belong in a skill.
@@ -30,23 +30,10 @@ Reads the diff.
 Checks that no test was weakened just to make things pass.
 Reports pass or fail, with the evidence attached.
 
-Skills can be personal and project level.
+# Skills can be personal and project level.
 Personal skills go in ~/.claude/skills and follow you across all projects.
 Project skills go in .claude/skills inside a repository and are shared with anyone who clones it.
 On Windows, personal skills live in C:/Users/<your-user>/.claude/skills.
-
-When to Use Skills
-
-Skills work best for specialized knowledge that applies to specific tasks:
-
-
-Code review standards your team follows
-- Commit message formats you prefer
-- Brand guidelines for your organization
-- Documentation templates for specific types of docs
-- Debugging checklists for particular frameworks
-
-The rule of thumb is simple: if you find yourself explaining the same thing to Claude repeatedly, that's a skill waiting to be written.
 
 Skill Priority
 
@@ -62,3 +49,18 @@ the enterprise version takes precedence. Skills from installed plugins sit outsi
 They're namespaced as /plugin-name:skill-name, so a plugin skill and another skill with the same name both load.
 
 To avoid conflicts, use descriptive names. Instead of just "review," use something like "frontend-review" or "backend-review."
+
+
+## When to Use Skills
+
+Skills work best for specialized knowledge that applies to specific tasks:
+
+Code review standards your team follows
+- Commit message formats you prefer
+- Brand guidelines for your organization
+- Documentation templates for specific types of docs
+- Debugging checklists for particular frameworks
+
+The rule of thumb is simple: if you find yourself explaining the same thing to Claude repeatedly, that's a skill waiting to be written.
+
+
