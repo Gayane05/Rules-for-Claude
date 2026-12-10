@@ -48,3 +48,17 @@ Code review standards your team follows
 
 The rule of thumb is simple: if you find yourself explaining the same thing to Claude repeatedly, that's a skill waiting to be written.
 
+Skill Priority
+
+If you clone a repository that has a skill with the same name as one of your personal skills, which one wins? There's a clear priority order:
+
+Enterprise — managed settings, highest priority
+Personal — your home directory (~/.claude/skills)
+Project — the .claude/skills directory inside a repository
+
+This lets organizations enforce standards through enterprise skills while still allowing individual customization. 
+If your company has an enterprise "code-review" skill and you create a personal "code-review" skill with the same name, 
+the enterprise version takes precedence. Skills from installed plugins sit outside this order. 
+They're namespaced as /plugin-name:skill-name, so a plugin skill and another skill with the same name both load.
+
+To avoid conflicts, use descriptive names. Instead of just "review," use something like "frontend-review" or "backend-review."
