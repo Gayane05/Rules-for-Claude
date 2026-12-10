@@ -63,4 +63,46 @@ Code review standards your team follows
 
 The rule of thumb is simple: if you find yourself explaining the same thing to Claude repeatedly, that's a skill waiting to be written.
 
+## Skill Metadata fields
 
+The agent skills open standard defines the core fields in the SKILL.md frontmatter, and Claude Code adds many of its own, such as model. In Claude Code, all fields are optional, and only description is recommended. These four are a good place to start (the frontmatter reference lists the rest - link:https://code.claude.com/docs/en/skills#frontmatter-reference):
+
+- name (optional) — Identifies your skill. Defaults to the directory name. If you upload the skill to Claude.ai or the Claude API, it's required and limited to lowercase letters, numbers, and hyphens, up to 64 characters.
+- description (recommended) — Tells Claude when to use the skill. If you upload the skill to Claude.ai or the Claude API, it's required and capped at 1,024 characters. This is the most important field because Claude uses it for matching.
+  A good description answers two questions:
+    -- What does the skill do?  
+    -- When should Claude use it?
+If your skill isn't triggering when you expect it to, try adding more keywords that match how you actually phrase your requests. The description is what Claude uses to decide whether a skill is relevant, so the language matters.
+- allowed-tools (optional) — Pre-approves the listed tools, so Claude can use them without asking permission while the skill is active.
+  Sometimes a skill relies on the same handful of tools every time it runs, and you don't want to approve each call by hand. + 
+  The allowed-tools field pre-approves the tools you list, so Claude can use them without a permission prompt for the rest of the turn that invoked the skill. + 
+  The grant clears when you send your next message. +
+  If the skill's instructions lead Claude to edit or write a file, that goes through your normal permission settings like any other tool call. + 
+  One caution: listing Bash on its own pre-approves shell commands in general, so reserve that for skills you trust, or narrow it to a pattern such as Bash(git status *). +
+  If you omit allowed-tools entirely, nothing is pre-approved and Claude uses its normal permission model for every tool. To go the other way and take tools away while a skill is active, use a separate Claude Code frontmatter field, disallowed-tools, which removes the tools you list from the set Claude can use.
+- model (optional) — Sets the Claude model for one turn, when you start a message with /skill-name. When Claude runs the skill on its own, the session keeps its model. Even when you type the name, the session can keep its model.
+That can happen in plan mode, in auto mode, or when your organization or settings restrict models.
+
+## Progressive Disclosure
+
+link:https://academy.claude.com/courses/introduction-to-agent-skills/configuration-and-multi-file-skills#progressive-disclosure:~:text=Claude%20can%20use.-,Progressive%20Disclosure,-%EE%82%99
+
+Keep essential instructions in SKILL.md and put detailed reference material in separate files that Claude reads only when needed.
+
+The open standard suggests organizing your skill directory with:
+
+- scripts/ — Executable code
+  Scripts in your skill directory can run without loading their contents into context. +
+  The script executes and only the output consumes tokens. The key instruction to include in your SKILL.md is to tell Claude to run the script, not read it. +
+  This is particularly useful for:
+    -- Environment validation
+    -- Data transformations that need to be consistent
+    -- Operations that are more reliable as tested code than generated code
+- references/ — Additional documentation
+- assets/ — Images, templates, or other data files
+
+Then in SKILL.md, link to the supporting files with clear instructions about when to load them:
+
+
+
+_A good rule of thumb: keep SKILL.md under 500 lines. If you're exceeding that, consider whether the content should be split into separate reference files._
