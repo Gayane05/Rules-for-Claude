@@ -30,18 +30,18 @@ Reads the diff.
 Checks that no test was weakened just to make things pass.
 Reports pass or fail, with the evidence attached.
 
-# Skills can be personal and project level.
-Personal skills go in ~/.claude/skills and follow you across all projects.
-Project skills go in .claude/skills inside a repository and are shared with anyone who clones it.
+## Skills can be personal and project level.
+- Personal skills go in ~/.claude/skills and follow you across all projects.
+- Project skills go in .claude/skills inside a repository and are shared with anyone who clones it.
 On Windows, personal skills live in C:/Users/<your-user>/.claude/skills.
 
 Skill Priority
 
 If you clone a repository that has a skill with the same name as one of your personal skills, which one wins? There's a clear priority order:
 
-Enterprise — managed settings, highest priority
-Personal — your home directory (~/.claude/skills)
-Project — the .claude/skills directory inside a repository
+- Enterprise — managed settings, highest priority
+- Personal — your home directory (~/.claude/skills)
+- Project — the .claude/skills directory inside a repository
 
 This lets organizations enforce standards through enterprise skills while still allowing individual customization. 
 If your company has an enterprise "code-review" skill and you create a personal "code-review" skill with the same name, 
