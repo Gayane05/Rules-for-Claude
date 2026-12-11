@@ -129,3 +129,9 @@ If the answer is yes -- you need to see and react to what's happening along the 
 - Multi-step pipelines where each step depends on the last
 - Running tests where you need full output for debugging
 
+
+## Subagents and skills
+
+Custom subagents don't see/inherit by default custom created skills, appropriate skill should be added in subagent.md file via 
+skills field like
+_skills: accessiblity-audit, etc_
