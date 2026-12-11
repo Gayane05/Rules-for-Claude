@@ -106,3 +106,11 @@ Then in SKILL.md, link to the supporting files with clear instructions about whe
 
 
 _A good rule of thumb: keep SKILL.md under 500 lines. If you're exceeding that, consider whether the content should be split into separate reference files._
+
+
+
+- Project skills in .claude/skills are shared automatically through Git — anyone who clones the repo gets them
+- Plugins let you distribute skills across repositories via marketplaces for broader community use
+- Enterprise managed settings deploy skills organization-wide with the highest priority, ideal for mandatory standards and compliance
+- Subagents don't see the skills you've already invoked. If they have the Skill tool, they can still find and invoke skills
+- Built-in agents (like Explore and Plan) don't preload skills. Only custom subagents can list skills to load at startup, in their skills field
